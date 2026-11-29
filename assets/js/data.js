@@ -2,7 +2,7 @@
 window.SITE_CONFIG = {
   firmName: "Estudio Jurídico ALTUM Abogados y Asociados",
   shortName: "ALTUM Abogados y Asociados",
-  tagline: "Estrategia jurídica para decisiones complejas",
+  tagline: "Estrategia legal para decisiones complejas",
   whatsapp: "51989245203",
   phone: "+51 989 245 203",
   email: "servicioslegales.altumlumen@gmail.com",
@@ -47,7 +47,7 @@ window.PRACTICES = [
   },
   {
     id:"constitucional", number:"04", title:"Derecho Constitucional", group:"Derecho público y regulación", image:"assets/img/servicio-constitucional.webp",
-    excerpt:"Tutela de derechos fundamentales, control de actuaciones públicas y estrategia jurídica con enfoque constitucional.",
+    excerpt:"Tutela de derechos fundamentales, control de actuaciones públicas y estrategia legal con enfoque constitucional.",
     focus:["Procesos constitucionales", "Debido proceso", "Tutela de derechos", "Análisis constitucional"],
     details:[
       {title:"Tutela constitucional", text:"Evaluación y patrocinio en procesos destinados a proteger derechos fundamentales frente a actos u omisiones lesivos."},
@@ -80,7 +80,7 @@ window.PRACTICES = [
   },
   {
     id:"administracion-publica", number:"07", title:"Administración Pública y Responsabilidad Funcional", group:"Derecho público y regulación", image:"assets/img/servicio-administracion-publica.webp",
-    excerpt:"Asesoría jurídico-administrativa para entidades, funcionarios y servidores en toma de decisiones, control, responsabilidades e instrumentos de gestión.",
+    excerpt:"Asesoría en derecho administrativo para entidades, funcionarios y servidores en toma de decisiones, control, responsabilidades e instrumentos de gestión.",
     focus:["Gestión pública y competencias", "Responsabilidad funcional", "Control y fiscalización", "Instrumentos y documentos de gestión"],
     details:[
       {title:"Decisión pública y legalidad", text:"Asesoría sobre competencias, atribuciones, actos, informes y decisiones institucionales."},
@@ -118,7 +118,7 @@ window.PRACTICES = [
     details:[
       {title:"Contratos y negociación", text:"Redacción y revisión de acuerdos comerciales, prestación de servicios, alianzas y documentos empresariales."},
       {title:"Organización societaria", text:"Soporte en decisiones corporativas, documentación societaria y relaciones entre órganos de la empresa."},
-      {title:"Gobierno corporativo", text:"Políticas internas, delegaciones, trazabilidad de acuerdos y soporte jurídico a la gestión."},
+      {title:"Gobierno corporativo", text:"Políticas internas, delegaciones, trazabilidad de acuerdos y apoyo legal para la gestión."},
       {title:"Prevención de conflictos", text:"Identificación temprana de riesgos contractuales y diseño de mecanismos para mitigarlos."}
     ]
   },
@@ -158,7 +158,7 @@ window.PRACTICES = [
 window.AREAS = window.PRACTICES;
 
 window.SECTORS = [
-  {title:"Sector público y gobiernos subnacionales", text:"Asesoría jurídica para decisiones, procedimientos, control y gestión institucional."},
+  {title:"Sector público y gobiernos subnacionales", text:"Asesoría legal para decisiones, procedimientos, control y gestión institucional."},
   {title:"Infraestructura, obras y contratación pública", text:"Soporte en proyectos, ejecución contractual, riesgos y controversias."},
   {title:"Empresas y emprendimientos", text:"Contratos, organización corporativa, prevención y solución de contingencias."},
   {title:"Inmobiliario y patrimonio", text:"Operaciones, saneamiento, registro, propiedad y relaciones contractuales."},
@@ -173,7 +173,7 @@ window.STAFF = [
     role:"Responsable del Estudio Jurídico",
     area:"Subdirector de Servicios Legales de ALTUM LUMEN S.A.C.",
     photo:"assets/img/team-jeanfranco-institucional.webp",
-    bio:"Abogado, contador y consultor con experiencia en gestión pública, procedimientos administrativos, planeamiento, presupuesto, contrataciones y estrategia jurídico-institucional.",
+    bio:"Abogado, contador y consultor con experiencia en gestión pública, procedimientos administrativos, planeamiento, presupuesto, contrataciones y estrategia legal para entidades públicas.",
     appointment:"Resolución de Gerencia General N.° 00018-2026-AL/GG · art. 4",
     appointmentUrl:"https://altumlumen-design.github.io/Altum-Lumen-S.A.C./actos/00018-2026-al-gg.html"
   }
