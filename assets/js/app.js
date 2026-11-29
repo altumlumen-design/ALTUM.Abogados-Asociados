@@ -111,21 +111,30 @@
   function renderPracticeIndex(){
     const box=$('[data-practice-index]'); if(!box) return;
     const practices=window.PRACTICES||[];
+    const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     box.innerHTML=practices.map(p=>`<a class="practice-index-row" href="area/?id=${encodeURIComponent(p.id)}" data-group="${escapeHtml(p.group)}" data-search="${escapeHtml((p.title+' '+p.group+' '+p.focus.join(' ')).toLowerCase())}">
       <span>${escapeHtml(p.number)}</span><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.group)}</small>${arrow}</a>`).join('');
     const search=$('#practiceSearch');
     const filters=$$('[data-practice-filter]');
-    let active='all';
+    const rows=$$('.practice-index-row',box);
+    const empty=$('[data-practice-empty]');
+    let active=filters.find(btn=>btn.dataset.practiceFilter===param('grupo'))?.dataset.practiceFilter || 'all';
     const apply=()=>{
-      const q=(search?.value||'').trim().toLowerCase();
-      $$('.practice-index-row',box).forEach(row=>{
-        const okGroup=active==='all'||row.dataset.group===active;
-        const okQ=!q||(row.dataset.search||'').includes(q);
-        row.hidden=!(okGroup&&okQ);
+      const q=normalize(search?.value.trim() || '');
+      filters.forEach(btn=>{
+        const selected=btn.dataset.practiceFilter===active;
+        btn.classList.toggle('active',selected);
+        btn.setAttribute('aria-pressed',String(selected));
       });
+      rows.forEach(row=>{
+        const matchesGroup=active==='all'||row.dataset.group===active;
+        row.hidden=!(matchesGroup&&normalize(row.dataset.search).includes(q));
+      });
+      if(empty) empty.hidden=rows.some(row=>!row.hidden);
     };
     search?.addEventListener('input',apply);
-    filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.practiceFilter;filters.forEach(x=>x.classList.toggle('active',x===btn));apply()}));
+    filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.practiceFilter;apply()}));
+    apply();
   }
 
   function renderSectors(){
