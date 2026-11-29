@@ -1166,15 +1166,20 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 
 /* Portada y dirección jurídica */
 .landing-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   color:#f5f0e5;
-  background:radial-gradient(ellipse at 90% 18%,#202735 0,var(--night) 61%);
+  background:radial-gradient(ellipse at 87% 42%,#141b26,var(--night) 68%);
   border-bottom:1px solid var(--gold-line);
 }
 .landing-hero-grid{
+  position:relative;
+  z-index:1;
   display:grid;
-  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  grid-template-columns:minmax(0,54%) minmax(0,1fr);
   align-items:center;
-  gap:clamp(36px,6vw,90px);
+  min-height:clamp(450px,45vw,660px);
   padding-block:clamp(40px,6.5vw,100px);
 }
 .landing-location{
@@ -1198,8 +1203,20 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 .landing-lead{max-width:48ch;margin:24px 0 0;color:#c3c9d0;font-size:clamp(1rem,1.45vw,1.17rem)}
 .landing-copy .hero-actions{align-items:center;gap:12px 22px;margin-top:24px}
 .landing-copy .text-link{color:var(--gold-2)}
-.landing-photo{background:var(--night);aspect-ratio:1.04;overflow:hidden;border:1px solid var(--gold-line);border-radius:3px}
-.landing-photo img{width:100%;height:100%;object-fit:cover}
+.landing-photo{
+  position:absolute;
+  inset:0 0 0 auto;
+  width:62%;
+  pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 26%,#000 93%,rgba(0,0,0,.86));
+}
+.landing-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:left bottom}
+.landing-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(5,11,18,.64),transparent 24%,transparent 80%,rgba(5,11,18,.47));
+}
 .client-access{background:#121b27;border-bottom:1px solid var(--gold-line)}
 .client-access-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;padding-block:16px}
 .client-access h2{margin:0;color:#f7f2e9;font-size:.87rem;letter-spacing:.075em}
@@ -1319,9 +1336,15 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 .legal-source a{color:var(--night);text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:820px){
   .landing-hero-grid,.practice-layout,.consultation-layout,.leadership-layout,.team-page-layout{grid-template-columns:minmax(0,1fr)}
-  .landing-hero-grid{gap:24px}
+  .landing-hero-grid{min-height:0;padding-bottom:0}
   .landing-copy h1{font-size:clamp(3.25rem,10vw,5.25rem)}
-  .landing-photo{aspect-ratio:2.05}
+  .landing-photo{
+    position:relative;
+    width:100%;
+    height:clamp(220px,61vw,350px);
+    mask-image:linear-gradient(to bottom,transparent,#000 21%,#000 94%,rgba(0,0,0,.86));
+  }
+  .landing-photo img{object-position:left 65%}
 }
 @media(max-width:540px){
   .firm-expectations{grid-template-columns:minmax(0,1fr)}

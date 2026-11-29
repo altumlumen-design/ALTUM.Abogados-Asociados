@@ -304,7 +304,7 @@
         name:'ALTUM Abogados y Asociados',
         url:base,
         logo:{'@type':'ImageObject',url:`${base}assets/img/logo-principal.png`},
-        image:`${base}assets/img/portada-despacho.webp`,
+        image:`${base}assets/img/hero-principal.webp`,
         description:'Estudio jurídico en Lima especializado en defensa, derecho público, empresa, patrimonio, contratación pública y cumplimiento.',
         areaServed:{'@type':'City',name:'Lima'},
         parentOrganization:{'@type':'Organization',name:'ALTUM LUMEN S.A.C.',url:'https://altumlumen-design.github.io/Altum-Lumen-S.A.C./'}
