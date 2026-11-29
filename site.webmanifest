@@ -1,7 +1,7 @@
 {
-  "name": "ALTUM Abogados & Asociados",
+  "name": "Estudio Jurídico ALTUM Abogados y Asociados",
   "short_name": "ALTUM Abogados",
-  "description": "Estudio jurídico ALTUM Abogados & Asociados.",
+  "description": "Estudio Jurídico ALTUM Abogados y Asociados.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -50,14 +50,14 @@
   }
 
   function hydrateConfig(){
-    $$('[data-firm]').forEach(el=>el.textContent=cfg.firmName || 'ALTUM Abogados & Asociados');
-    $$('[data-short]').forEach(el=>el.textContent=cfg.shortName || 'ALTUM Abogados & Asociados');
+    $$('[data-firm]').forEach(el=>el.textContent=cfg.firmName || 'ALTUM Abogados y Asociados');
+    $$('[data-short]').forEach(el=>el.textContent=cfg.shortName || 'ALTUM Abogados y Asociados');
     $$('[data-phone]').forEach(el=>el.textContent=cfg.phone || '');
     $$('[data-email]').forEach(el=>el.textContent=cfg.email || '');
     $$('[data-address]').forEach(el=>el.textContent=cfg.address || 'Lima, Perú');
     $$('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
     $$('[data-wa]').forEach(el=>{
-      const text = encodeURIComponent(el.dataset.waText || 'Hola, quisiera realizar una consulta con ALTUM Abogados & Asociados.');
+      const text = encodeURIComponent(el.dataset.waText || 'Hola, quisiera realizar una consulta con ALTUM Abogados y Asociados.');
       el.href = `https://wa.me/${cfg.whatsapp}?text=${text}`;
       el.target='_blank'; el.rel='noopener noreferrer';
     });
@@ -235,7 +235,7 @@
   function detailPractice(){
     const root=$('[data-area-detail]'); if(!root)return;
     const p=(window.PRACTICES||[]).find(x=>x.id===param('id')) || (window.PRACTICES||[])[0]; if(!p)return;
-    document.title=`${p.title} | ALTUM Abogados & Asociados`;
+    document.title=`${p.title} | ALTUM Abogados y Asociados`;
     $('[data-detail-number]',root).textContent=p.number; $('[data-detail-group]',root).textContent=p.group; $('[data-detail-title]',root).textContent=p.title; $('[data-detail-excerpt]',root).textContent=p.excerpt;
     const img=$('[data-detail-image]',root); img.src=p.image; img.alt=p.title; img.decoding='async';
     $('[data-detail-focus]',root).innerHTML=p.focus.map(x=>`<li>${escapeHtml(x)}</li>`).join('');
@@ -301,7 +301,7 @@
       {
         '@type':'LegalService',
         '@id':`${base}#organization`,
-        name:'ALTUM Abogados & Asociados',
+        name:'ALTUM Abogados y Asociados',
         url:base,
         logo:{'@type':'ImageObject',url:`${base}assets/img/logo-principal.png`},
         image:`${base}assets/img/portada-despacho.webp`,
@@ -312,7 +312,7 @@
       {
         '@type':'WebSite',
         '@id':`${base}#website`,
-        name:'ALTUM Abogados & Asociados',
+        name:'ALTUM Abogados y Asociados',
         url:base,
         inLanguage:'es-PE',
         publisher:{'@id':`${base}#organization`}

@@ -1,7 +1,7 @@
-/* ALTUM Abogados & Asociados · Contenido institucional editable */
+/* ALTUM Abogados y Asociados · Contenido institucional editable */
 window.SITE_CONFIG = {
-  firmName: "Estudio Jurídico ALTUM Abogados & Asociados",
-  shortName: "ALTUM Abogados & Asociados",
+  firmName: "Estudio Jurídico ALTUM Abogados y Asociados",
+  shortName: "ALTUM Abogados y Asociados",
   tagline: "Estrategia jurídica para decisiones complejas",
   whatsapp: "51989245203",
   phone: "+51 989 245 203",
