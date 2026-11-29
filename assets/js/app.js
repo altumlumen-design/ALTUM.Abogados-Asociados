@@ -183,6 +183,8 @@
     const img=$('[data-detail-image]',root); img.src=p.image; img.alt=p.title; img.decoding='async';
     $('[data-detail-focus]',root).innerHTML=p.focus.map(x=>`<li>${escapeHtml(x)}</li>`).join('');
     $('[data-detail-services]',root).innerHTML=p.details.map((x,i)=>`<article class="service-detail" data-reveal><span>0${i+1}</span><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.text)}</p></article>`).join('');
+    const consult=$('[data-practice-contact]');
+    if(consult)consult.href='contacto.html?practica='+encodeURIComponent(p.id);
   }
 
   function detailInsight(){
@@ -204,16 +206,22 @@
   }
 
   function contactForm(){
-    const form=$('#contactForm'); if(!form)return;
-    form.addEventListener('submit',e=>{
-      e.preventDefault();
-      const fd=new FormData(form);
-      const name=(fd.get('nombre')||'').toString().trim(); const matter=(fd.get('asunto')||'Consulta legal').toString().trim(); const phone=(fd.get('telefono')||'').toString().trim(); const msg=(fd.get('mensaje')||'').toString().trim();
-      if(!name||!msg){$('#formNotice').textContent='Completa tu nombre y una breve descripción de la consulta.';return;}
-      const subject=encodeURIComponent(`Consulta web - ${matter}`);
-      const body=encodeURIComponent(`Nombre: ${name}\nTeléfono: ${phone}\n\nConsulta:\n${msg}`);
-      location.href=`mailto:${cfg.email}?subject=${subject}&body=${body}`;
+    const frame=$('#legalIntake');
+    if(!frame)return;
+    const destination=new URL(frame.src);
+    window.addEventListener('message',event=>{
+      const height=event.data?.height;
+      if(event.origin!==destination.origin||event.source!==frame.contentWindow||
+          event.data?.type!=='altum:legal-intake-height'||!Number.isInteger(height)||height<240||height>12000)return;
+      frame.style.height=height+'px';
     });
+    const practice=(window.PRACTICES||[]).find(item=>item.id===param('practica'));
+    if(practice){
+      destination.searchParams.set('tema',practice.title);
+      frame.src=destination.href;
+      destination.searchParams.delete('vista');
+      $('#legalIntakeDirect').href=destination.href;
+    }
   }
 
   function activeNav(){
@@ -238,7 +246,7 @@
         name:'ALTUM Abogados & Asociados',
         url:base,
         logo:{'@type':'ImageObject',url:`${base}assets/img/logo-principal.png`},
-        image:`${base}assets/img/hero-principal.webp`,
+        image:`${base}assets/img/portada-despacho.webp`,
         description:'Estudio jurídico en Lima especializado en defensa, derecho público, empresa, patrimonio, contratación pública y cumplimiento.',
         areaServed:{'@type':'Country',name:'Perú'},
         parentOrganization:{'@type':'Organization',name:'ALTUM LUMEN S.A.C.',url:'https://altumlumen-design.github.io/Altum-Lumen-S.A.C./'}
