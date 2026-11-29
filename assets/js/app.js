@@ -171,6 +171,54 @@
   function renderInsights(){
     $$('[data-render="insights"]').forEach(box=>{let data=[...(window.INSIGHTS||[])];const limit=Number(box.dataset.limit||0);if(limit)data=data.slice(0,limit);box.innerHTML=data.map(insightCard).join('')});
   }
+  function filterGuides(){
+    const tools=$('[data-guide-tools]');
+    if(!tools)return;
+    const search=$('#guideSearch',tools);
+    const select=$('#guideTopic',tools);
+    const empty=$('[data-guide-empty]');
+    const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const entries=$$('.publication-grid .insight-card').map(card=>({
+      card,topic:$('small',card).textContent.trim(),text:normalize(card.textContent)
+    }));
+    const topics=[...new Set(entries.map(entry=>entry.topic))].sort((a,b)=>a.localeCompare(b,'es'));
+    topics.forEach(topic=>select.add(new Option(topic,topic)));
+    const apply=()=>{
+      const words=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+      let matches=0;
+      entries.forEach(({card,topic,text})=>{
+        const visible=(!select.value||select.value===topic)&&words.every(word=>text.includes(word));
+        card.hidden=!visible;
+        if(visible)matches++;
+      });
+      empty.hidden=matches>0;
+    };
+    search.addEventListener('input',apply);
+    select.addEventListener('change',apply);
+    tools.hidden=false;
+    apply();
+  }
+
+  function comparePlans(){
+    const options=$('[data-plan-options]');
+    if(!options)return;
+    const select=$('#iuris-period',options);
+    const status=$('[data-plan-status]',options);
+    const cards=$$('[data-plan-prices]');
+    const money=new Intl.NumberFormat('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+    select.addEventListener('change',()=>{
+      const months=Number(select.value);
+      const period=months===1?'1 mes':months+' meses';
+      cards.forEach(card=>{
+        const amounts=card.dataset.planPrices.split(',').map(Number);
+        $('[data-plan-total]',card).textContent='S/ '+money.format(amounts[select.selectedIndex]);
+        $('[data-plan-duration]',card).textContent='por '+period;
+      });
+      status.textContent='Se muestran los precios totales para '+period+'.';
+    });
+    options.hidden=false;
+  }
+
   function renderEvents(){
     $$('[data-render="events"]').forEach(box=>{box.innerHTML=(window.EVENTS||[]).map(e=>`<article class="event-card" data-reveal><div class="event-image"><img src="${escapeHtml(e.image)}" alt="" loading="lazy" decoding="async"></div><div><small>${escapeHtml(e.status)} · ${escapeHtml(e.date)}</small><h3>${escapeHtml(e.title)}</h3><p>${escapeHtml(e.excerpt)}</p><a class="text-link" href="evento/?id=${encodeURIComponent(e.id)}">Ver actividad ${arrow}</a></div></article>`).join('')});
   }
@@ -277,5 +325,5 @@
     document.head.appendChild(script);
   }
 
-  brandMeta(); structuredData(); hydrateConfig(); cleanLinks(); nav(); activeNav(); renderPractices(); renderPracticeIndex(); cleanLinks(); renderSectors(); renderTeam(); renderInsights(); renderEvents(); detailPractice(); detailInsight(); detailUpdate(); detailEvent(); cleanLinks(); contactForm(); reveal();
+  brandMeta(); structuredData(); hydrateConfig(); cleanLinks(); nav(); activeNav(); renderPractices(); renderPracticeIndex(); cleanLinks(); renderSectors(); renderTeam(); renderInsights(); filterGuides(); comparePlans(); renderEvents(); detailPractice(); detailInsight(); detailUpdate(); detailEvent(); cleanLinks(); contactForm(); reveal();
 })();

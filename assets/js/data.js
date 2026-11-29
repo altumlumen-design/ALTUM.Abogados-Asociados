@@ -181,6 +181,27 @@ window.STAFF = [
 
 window.INSIGHTS = [
   {
+    "id": "archivo-denuncia-fiscal",
+    "title": "Qué revisar si la Fiscalía archiva una denuncia",
+    "category": "Derecho penal",
+    "excerpt": "Ubica el motivo del archivo, verifica el plazo y prepara los puntos que requieren revisión.",
+    "url": "archivo-denuncia-fiscal.html"
+  },
+  {
+    "id": "descargo-papeleta-transito",
+    "title": "Papeleta de tránsito: qué revisar antes de presentar un descargo",
+    "category": "Tránsito",
+    "excerpt": "Distingue la papeleta de la sanción, ubica el canal competente y reúne pruebas útiles.",
+    "url": "descargo-papeleta-transito.html"
+  },
+  {
+    "id": "comprar-inmueble-sunarp",
+    "title": "Qué revisar en SUNARP antes de comprar un inmueble",
+    "category": "Derecho registral",
+    "excerpt": "Verifica quién puede vender, qué cargas tiene el inmueble y qué falta para inscribir la compra.",
+    "url": "comprar-inmueble-sunarp.html"
+  },
+  {
     "id": "derechos-ante-citacion-fiscal",
     "title": "Citación fiscal en Perú: qué revisar y qué derechos tienes",
     "category": "Derecho penal",
@@ -235,6 +256,34 @@ window.INSIGHTS = [
     "category": "Derecho civil",
     "excerpt": "Ordena el contrato, los comprobantes y el saldo para decidir si puedes negociar, conciliar o acudir al juzgado.",
     "url": "cobro-deuda-conciliacion.html"
+  },
+  {
+    "id": "presentar-denuncia-penal-peru",
+    "title": "Cómo presentar una denuncia penal en Perú",
+    "category": "Derecho penal",
+    "excerpt": "Prepara un relato verificable, ordena tus pruebas y guarda los datos para hacer seguimiento.",
+    "url": "presentar-denuncia-penal-peru.html"
+  },
+  {
+    "id": "accidente-transito-soat",
+    "title": "Accidente de tránsito: cómo activar el SOAT o CAT",
+    "category": "Tránsito",
+    "excerpt": "Prioriza la atención, identifica la cobertura y conserva los documentos necesarios para el seguimiento.",
+    "url": "accidente-transito-soat.html"
+  },
+  {
+    "id": "vigencia-poder-sunarp",
+    "title": "Vigencia de poder en SUNARP: qué acredita y cómo revisarla",
+    "category": "Derecho registral",
+    "excerpt": "Comprueba quién puede firmar por una empresa o asociación y para qué acto tiene facultades.",
+    "url": "vigencia-poder-sunarp.html"
+  },
+  {
+    "id": "arrendamiento-desalojo-peru",
+    "title": "Alquiler vencido o impago: cómo preparar un pedido de desalojo",
+    "category": "Derecho civil",
+    "excerpt": "Ordena el contrato y los pagos para distinguir qué vía puede corresponder y qué hacer primero.",
+    "url": "arrendamiento-desalojo-peru.html"
   }
 ];
 window.POSTS = window.INSIGHTS;
