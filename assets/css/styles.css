@@ -1379,6 +1379,7 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 .product-hero h1+p,.product-example-intro,.product-example dt{color:#c5cbd3}
 .product-hero .btn-outline{color:#f7f2e9;border-color:var(--gold-line)}
 .product-hero .btn-outline:hover{color:var(--gold-2);border-color:var(--gold-2)}
+.product-hero .text-link{align-self:center;color:var(--gold-2)}
 .product-example{padding:clamp(20px,4vw,36px);border:1px solid var(--gold-line);background:#151f2c;border-radius:14px}
 .product-example h2,.product-grid h3{font:400 clamp(1.35rem,2.5vw,1.85rem)/1.17 Georgia,serif;margin:0 0 14px}
 .product-example-intro{margin:0 0 15px;font-size:.9rem}
