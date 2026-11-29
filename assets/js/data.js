@@ -158,14 +158,14 @@ window.SECTORS = [
 
 window.STAFF = [
   {
-    id:"oscar-moreno", name:"Oscar Felipe Moreno Tupia", role:"Responsable del Estudio Jurídico", area:"Dirección jurídica · Defensa y estrategia legal", photo:"assets/img/team-oscar.webp",
-    bio:"Abogado colegiado responsable del Estudio Jurídico ALTUM Abogados & Asociados, orientado a la defensa técnica, asesoría estratégica y acompañamiento jurídico integral.",
-    credentials:["Abogado colegiado", "CAL 74763", "Dirección jurídica", "Estrategia legal"]
-  },
-  {
-    id:"jeanfranco-vargas", name:"Jeanfranco Martín Vargas Luque", role:"Consultor Legal y de Gestión Pública", area:"Derecho Administrativo · Gestión Pública · Contrataciones", photo:"assets/img/team-jeanfranco.webp",
+    id:"jeanfranco-vargas",
+    name:"Jeanfranco Martín Vargas Luque",
+    role:"Responsable del Estudio Jurídico",
+    area:"Subdirector de Servicios Legales · designación temporal",
+    photo:"assets/img/team-jeanfranco.webp",
     bio:"Abogado, contador y consultor con experiencia en gestión pública, procedimientos administrativos, planeamiento, presupuesto, contrataciones y estrategia jurídico-institucional.",
-    credentials:["Derecho", "Contabilidad", "Gestión pública", "Proyectos de inversión"]
+    appointment:"Resolución de Gerencia General N.° 00018-2026-AL/GG · art. 4",
+    appointmentUrl:"https://altumlumen-design.github.io/Altum-Lumen-S.A.C./actos/00018-2026-al-gg.html"
   }
 ];
 

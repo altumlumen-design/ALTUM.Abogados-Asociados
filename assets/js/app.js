@@ -133,24 +133,27 @@
     box.innerHTML=(window.SECTORS||[]).map((s,i)=>`<article class="sector-item" data-reveal><span>0${i+1}</span><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.text)}</p></article>`).join('');
   }
 
-  function teamCard(m){
-    return `<article class="team-card" data-reveal><div class="team-photo"><img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}" loading="lazy" decoding="async"></div><div class="team-copy"><small>${escapeHtml(m.role)}</small><h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(m.area)}</p><button class="team-more" type="button" data-team="${escapeHtml(m.id)}">Ver perfil ${arrow}</button></div></article>`;
+  function teamCard(member){
+    return `<article class="team-card" id="${escapeHtml(member.id)}">
+      <img class="team-portrait" src="${escapeHtml(member.photo)}" alt="" width="88" height="88" loading="lazy" decoding="async">
+      <div class="team-copy">
+        <p class="team-role">${escapeHtml(member.role)}</p>
+        <p class="team-name">${escapeHtml(member.name)}</p>
+        <p class="team-area">${escapeHtml(member.area)}</p>
+        <a class="team-appointment" href="${escapeHtml(member.appointmentUrl)}" target="_top">${escapeHtml(member.appointment)} <span aria-hidden="true">↗</span></a>
+        <details class="team-profile">
+          <summary>Ver perfil profesional</summary>
+          <p>${escapeHtml(member.bio)}</p>
+        </details>
+      </div>
+    </article>`;
   }
+
   function renderTeam(){
     $$('[data-render="team"]').forEach(box=>{
-      const limit=Number(box.dataset.limit||0); let data=[...(window.STAFF||[])]; if(limit)data=data.slice(0,limit);
-      box.innerHTML=data.map(teamCard).join('');
+      box.innerHTML=(window.STAFF||[]).map(teamCard).join('');
     });
-    document.addEventListener('click',e=>{const btn=e.target.closest('[data-team]');if(btn)openTeam(btn.dataset.team)});
   }
-  function openTeam(id){
-    const m=(window.STAFF||[]).find(x=>x.id===id); const modal=$('#teamModal'); if(!m||!modal)return;
-    $('[data-modal-photo]',modal).src=m.photo; $('[data-modal-photo]',modal).alt=m.name;
-    $('[data-modal-role]',modal).textContent=m.role; $('[data-modal-name]',modal).textContent=m.name; $('[data-modal-area]',modal).textContent=m.area; $('[data-modal-bio]',modal).textContent=m.bio;
-    $('[data-modal-credentials]',modal).innerHTML=(m.credentials||[]).map(c=>`<li>${escapeHtml(c)}</li>`).join('');
-    modal.showModal();
-  }
-  document.addEventListener('click',e=>{if(e.target.matches('[data-modal-close]'))e.target.closest('dialog')?.close()});
 
   function insightCard(p){return `<article class="insight-card" data-reveal><a href="publicacion/?id=${encodeURIComponent(p.id)}"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Leer análisis ${arrow}</span></a></article>`}
   function renderInsights(){
