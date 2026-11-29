@@ -1348,7 +1348,26 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 .product-example li::marker{color:var(--gold-2)}
 .product-example li strong,.product-example li span{display:block}
 .product-example li span{font-size:.9rem;line-height:1.5}
+#planes{scroll-margin-top:90px}
 .product-section-head{margin-bottom:28px}
+.product-capabilities{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(12px,5vw,60px)}
+.product-capabilities h2{margin:0 0 10px}
+.product-capabilities p{color:var(--muted);line-height:1.62}
+.iuris-details{border-bottom:1px solid var(--line)}
+.iuris-details details{border-top:1px solid var(--line);padding:14px 0}
+.iuris-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.iuris-details p{margin:7px 0 2px}
+.plan-price .plan-saving{display:block;margin-top:5px;color:#326449}
+.plan-price .plan-saving[hidden]{display:none}
+.iuris-footer{padding:34px 0}
+.iuris-footer-inner{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px}
+.iuris-footer-inner .footer-logo{width:clamp(115px,20vw,166px);margin:0}
+.iuris-footer-inner p{margin:0;line-height:1.6}
+.iuris-footer-inner strong{color:#fff}
+.iuris-footer-inner p a{color:var(--gold-2);text-decoration:underline;text-underline-offset:.18em}
+.iuris-footer-inner .iuris-copyright{margin-top:7px;font-size:.8rem}
+@media(max-width:730px){.product-capabilities{grid-template-columns:1fr}}
+
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .product-grid>article{display:flex;flex-direction:column;padding:clamp(16px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--white)}
 .product-grid>article p{color:var(--muted)}

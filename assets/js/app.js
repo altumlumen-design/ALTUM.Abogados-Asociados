@@ -206,16 +206,25 @@
     const status=$('[data-plan-status]',options);
     const cards=$$('[data-plan-prices]');
     const money=new Intl.NumberFormat('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
-    select.addEventListener('change',()=>{
+    const apply=()=>{
       const months=Number(select.value);
       const period=months===1?'1 mes':months+' meses';
       cards.forEach(card=>{
         const amounts=card.dataset.planPrices.split(',').map(Number);
-        $('[data-plan-total]',card).textContent='S/ '+money.format(amounts[select.selectedIndex]);
+        const total=amounts[select.selectedIndex];
+        const savings=Math.round((amounts[0]*months-total)*100)/100;
+        const savingLabel=$('[data-plan-saving]',card);
+        $('[data-plan-total]',card).textContent='S/ '+money.format(total);
         $('[data-plan-duration]',card).textContent='por '+period;
+        if(savingLabel){
+          savingLabel.hidden=savings<=0;
+          savingLabel.textContent=savings>0?'Ahorras S/ '+money.format(savings)+' frente al pago mensual':'';
+        }
       });
       status.textContent='Se muestran los precios totales para '+period+'.';
-    });
+    };
+    select.addEventListener('change',apply);
+    apply();
     options.hidden=false;
   }
 
