@@ -1389,7 +1389,7 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
 .product-example dt{font-size:.78rem}
 .product-example dd{margin:1px 0 0;color:#f7f2e9;font-size:.92rem;line-height:1.4}
 .product-example li span{font-size:.9rem;line-height:1.5}
-#planes{scroll-margin-top:90px}
+#gestion-del-estudio,#planes{scroll-margin-top:90px}
 .product-section-head{margin-bottom:28px}
 .product-capabilities{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(12px,5vw,60px)}
 .product-capabilities h2{margin:0 0 10px}
