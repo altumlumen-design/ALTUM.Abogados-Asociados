@@ -164,7 +164,7 @@
     });
   }
 
-  function insightCard(p){return `<article class="insight-card" data-reveal><a href="publicacion/?id=${encodeURIComponent(p.id)}"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Leer análisis ${arrow}</span></a></article>`}
+  function insightCard(p){return `<article class="insight-card" data-reveal><a href="${escapeHtml(p.url||'publicacion/?id='+encodeURIComponent(p.id))}"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Leer publicación ${arrow}</span></a></article>`}
   function renderInsights(){
     $$('[data-render="insights"]').forEach(box=>{let data=[...(window.INSIGHTS||[])];const limit=Number(box.dataset.limit||0);if(limit)data=data.slice(0,limit);box.innerHTML=data.map(insightCard).join('')});
   }
@@ -189,7 +189,8 @@
 
   function detailInsight(){
     const root=$('[data-insight-detail]');if(!root)return;
-    const p=(window.INSIGHTS||[]).find(x=>x.id===param('id')) || (window.INSIGHTS||[])[0];if(!p)return;
+    const notes=(window.INSIGHTS||[]).filter(item=>item.body);
+    const p=notes.find(x=>x.id===param('id')) || notes[0];if(!p)return;
     document.title=`${p.title} | ALTUM Abogados & Asociados`;
     $$('[data-insight-category]',root).forEach(el=>el.textContent=p.category); $('[data-insight-title]',root).textContent=p.title; $('[data-insight-excerpt]',root).textContent=p.excerpt; $('[data-insight-body]',root).textContent=p.body; $('[data-insight-author]',root).textContent=p.author;
   }
@@ -216,8 +217,9 @@
       frame.style.height=height+'px';
     });
     const practice=(window.PRACTICES||[]).find(item=>item.id===param('practica'));
-    if(practice){
-      destination.searchParams.set('tema',practice.title);
+    if(practice)destination.searchParams.set('tema',practice.title);
+    if(param('solicitud')==='virtual')destination.searchParams.set('solicitud','virtual');
+    if(practice||param('solicitud')==='virtual'){
       frame.src=destination.href;
       destination.searchParams.delete('vista');
       $('#legalIntakeDirect').href=destination.href;
@@ -238,7 +240,7 @@
       if(canonical)canonical.href=base;
       if(ogUrl)ogUrl.content=base;
     }
-    if(!['inicio','equipo'].includes(page))return;
+    if(!['inicio','firma'].includes(page))return;
     const graph=[
       {
         '@type':'LegalService',
@@ -261,12 +263,12 @@
       },
       ...(window.STAFF||[]).map(member=>({
         '@type':'Person',
-        '@id':`${base}equipo.html#${member.id}`,
+        '@id':`${base}firma.html#${member.id}`,
         name:member.name,
         image:`${base}${member.photo}`,
         jobTitle:member.role,
         description:member.bio,
-        url:`${base}equipo.html#${member.id}`,
+        url:`${base}firma.html#${member.id}`,
         worksFor:{'@id':`${base}#organization`}
       }))
     ];

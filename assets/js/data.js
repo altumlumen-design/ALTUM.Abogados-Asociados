@@ -143,6 +143,16 @@ window.PRACTICES = [
       {title:"Evidencia digital", text:"Criterios de preservación, ordenamiento y trazabilidad documental para su uso en estrategias legales."},
       {title:"Inteligencia artificial", text:"Apoyo en políticas internas, gestión de riesgos, uso responsable y revisión de procesos asistidos por IA."}
     ]
+  },
+  {
+    id:"tributario", number:"13", title:"Derecho Tributario", group:"Empresa y patrimonio", image:"assets/img/area-corporativo.webp",
+    excerpt:"Asesoría y defensa en procedimientos tributarios frente a SUNAT y administraciones tributarias municipales.",
+    focus:["Fiscalización tributaria", "Reclamación y apelación", "Cobranza coactiva", "Aplazamiento y fraccionamiento"],
+    details:[
+      {title:"Fiscalización y requerimientos", text:"Revisión de notificaciones, requerimientos y documentación que sustenta la posición del contribuyente."},
+      {title:"Controversias tributarias", text:"Evaluación de resoluciones de determinación, multas y órdenes de pago para identificar las vías de impugnación aplicables."},
+      {title:"Cobranza y facilidades de pago", text:"Revisión de la situación de la deuda, medidas de cobranza y condiciones de aplazamiento o fraccionamiento."}
+    ]
   }
 ];
 window.AREAS = window.PRACTICES;
@@ -161,7 +171,7 @@ window.STAFF = [
     id:"jeanfranco-vargas",
     name:"Jeanfranco Martín Vargas Luque",
     role:"Responsable del Estudio Jurídico",
-    area:"Subdirector de Servicios Legales · designación temporal",
+    area:"Subdirector de Servicios Legales de ALTUM LUMEN S.A.C.",
     photo:"assets/img/team-jeanfranco-institucional.webp",
     bio:"Abogado, contador y consultor con experiencia en gestión pública, procedimientos administrativos, planeamiento, presupuesto, contrataciones y estrategia jurídico-institucional.",
     appointment:"Resolución de Gerencia General N.° 00018-2026-AL/GG · art. 4",
@@ -170,6 +180,9 @@ window.STAFF = [
 ];
 
 window.INSIGHTS = [
+  {"id": "derechos-ante-citacion-fiscal","category": "Derecho penal","title": "Citación fiscal en Perú: qué revisar y qué derechos tienes","excerpt": "Identifica en qué calidad te citan y conoce los derechos del imputado ante una declaración.","url": "derechos-ante-citacion-fiscal.html","author": "Equipo ALTUM"},
+  {"id": "acceso-expediente-administrativo","category": "Derecho administrativo","title": "Cómo revisar un expediente administrativo en Perú","excerpt": "Qué puedes pedir a la entidad y qué información conviene cotejar cuando recibes una notificación.","url": "acceso-expediente-administrativo.html","author": "Equipo ALTUM"},
+  {"id": "fraccionamiento-deuda-sunat","category": "Derecho tributario","title": "Fraccionamiento de deuda SUNAT: qué verificar antes de pedirlo","excerpt": "Distingue aplazamiento de fraccionamiento y reúne la información que permite evaluar tu deuda.","url": "fraccionamiento-deuda-sunat.html","author": "Equipo ALTUM"},
   {id:"motivacion-procedimiento", category:"Derecho público", title:"Debida motivación y estrategia de defensa en procedimientos administrativos", excerpt:"La calidad de una defensa administrativa depende tanto del argumento jurídico como de la forma en que se ordenan hechos, prueba y trazabilidad documental.", body:"Una estrategia administrativa sólida parte de reconstruir el expediente, identificar la competencia de la autoridad, separar hechos de valoraciones y vincular cada argumento con evidencia verificable. El objetivo no es presentar más documentos, sino construir una secuencia comprensible que permita evaluar legalidad, motivación, proporcionalidad y debido procedimiento.", author:"Equipo ALTUM"},
   {id:"riesgos-ejecucion-contractual", category:"Contratación pública", title:"Cómo ordenar riesgos durante la ejecución contractual", excerpt:"Penalidades, conformidades, ampliaciones y comunicaciones requieren una lectura conjunta del contrato, el expediente y la evidencia de ejecución.", body:"Las controversias contractuales suelen agravarse cuando las decisiones no quedan correctamente sustentadas. Una revisión preventiva debe identificar obligaciones, hitos, responsables, comunicaciones, plazos y medios de prueba antes de que una incidencia se convierta en conflicto.", author:"Equipo ALTUM"},
   {id:"evidencia-digital", category:"Tecnología y derecho", title:"Evidencia digital: preservar antes de argumentar", excerpt:"Capturas, mensajes, archivos y registros digitales requieren orden y contexto para conservar su utilidad dentro de una estrategia jurídica.", body:"El valor de la evidencia digital aumenta cuando puede explicarse su origen, contexto, integridad y secuencia. Preservar archivos originales, registrar fechas y mantener una copia organizada son medidas básicas antes de elaborar conclusiones jurídicas.", author:"Equipo ALTUM"},
