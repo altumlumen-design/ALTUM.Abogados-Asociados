@@ -58,7 +58,10 @@
       if (event.data?.type !== 'altum-iuris:frame-request' ||
           !/^https:\/\/(?:[a-z0-9-]+\.)+googleusercontent\.com$/i.test(event.origin)) return;
       const appWindow = document.getElementById('iuris-app')?.contentWindow;
-      if (!appWindow || (event.source !== appWindow && event.source !== appWindow.frames[0])) return;
+      const sandboxWindow = appWindow?.frames[0];
+      const appContentWindow = sandboxWindow?.frames[0];
+      if (!appWindow || (event.source !== appWindow && event.source !== sandboxWindow &&
+          event.source !== appContentWindow)) return;
       event.source.postMessage({ type: 'altum-iuris:frame-approved' }, event.origin);
     });
   </script>
