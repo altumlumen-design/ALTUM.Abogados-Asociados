@@ -284,7 +284,10 @@
 
   function activeNav(){
     const page=document.body.dataset.page;
-    $$(`[data-nav="${page}"]`).forEach(a=>a.classList.add('active'));
+    $$(`[data-nav="${page}"]`).forEach(a=>{
+      a.classList.add('active');
+      a.setAttribute('aria-current','page');
+    });
   }
 
   function structuredData(){
