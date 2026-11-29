@@ -162,7 +162,7 @@ window.STAFF = [
     name:"Jeanfranco Martín Vargas Luque",
     role:"Responsable del Estudio Jurídico",
     area:"Subdirector de Servicios Legales · designación temporal",
-    photo:"assets/img/team-jeanfranco.webp",
+    photo:"assets/img/team-jeanfranco-institucional.webp",
     bio:"Abogado, contador y consultor con experiencia en gestión pública, procedimientos administrativos, planeamiento, presupuesto, contrataciones y estrategia jurídico-institucional.",
     appointment:"Resolución de Gerencia General N.° 00018-2026-AL/GG · art. 4",
     appointmentUrl:"https://altumlumen-design.github.io/Altum-Lumen-S.A.C./actos/00018-2026-al-gg.html"

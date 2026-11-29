@@ -135,7 +135,7 @@
 
   function teamCard(member){
     return `<article class="team-card" id="${escapeHtml(member.id)}">
-      <img class="team-portrait" src="${escapeHtml(member.photo)}" alt="" width="88" height="88" loading="lazy" decoding="async">
+      <img class="team-portrait" src="${escapeHtml(member.photo)}" alt="" width="112" height="112" loading="lazy" decoding="async">
       <div class="team-copy">
         <p class="team-role">${escapeHtml(member.role)}</p>
         <p class="team-name">${escapeHtml(member.name)}</p>

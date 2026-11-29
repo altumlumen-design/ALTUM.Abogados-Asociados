@@ -563,13 +563,13 @@ button{color:inherit}
 .page-hero.team-hero{padding-block:clamp(44px,7vw,86px)}
 .section.team-section{padding-block:clamp(30px,6vw,72px)}
 .leadership-title{margin:0 0 24px;font-size:clamp(2.1rem,4vw,3.15rem)}
-.team-grid{display:grid;gap:16px;max-width:700px}
+.team-grid{display:grid;gap:16px;max-width:780px}
 .team-card{
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
   align-items:start;
-  gap:clamp(12px,2.7vw,24px);
-  padding:clamp(14px,3vw,26px);
+  gap:clamp(14px,3vw,28px);
+  padding:clamp(16px,3.2vw,30px);
   border:1px solid var(--line);
   border-inline-start:3px solid var(--gold);
   border-radius:12px;
@@ -578,16 +578,15 @@ button{color:inherit}
 }
 .team-portrait{
   display:block;
-  width:clamp(58px,10vw,88px);
+  width:clamp(72px,11vw,112px);
   height:auto;
   aspect-ratio:1;
   object-fit:cover;
-  object-position:center 24%;
   border-radius:10px;
 }
 .team-copy p{margin:0}
 .team-role{color:var(--gold-dark);font-size:.73rem;font-weight:800}
-.team-name{color:var(--night);font:clamp(1.22rem,3vw,1.65rem)/1.16 Georgia,serif;padding-top:4px}
+.team-name{color:var(--night);font:clamp(1.25rem,3vw,1.82rem)/1.16 Georgia,serif;padding-top:4px}
 .team-area{color:var(--muted);font-size:.87rem;padding-top:6px}
 .team-appointment,.team-profile summary{
   display:block;
