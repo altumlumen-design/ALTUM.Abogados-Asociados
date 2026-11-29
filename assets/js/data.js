@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
 window.PRACTICES = [
   {
     id:"penal", number:"01", title:"Derecho Penal y Penal Empresarial", group:"Controversias y defensa", image:"assets/img/servicio-penal.webp",
-    excerpt:"Defensa técnica, estrategia probatoria y acompañamiento integral en investigaciones y procesos penales, con especial atención a contingencias empresariales y vinculadas a la función pública.",
+    excerpt:"Si recibiste una citación fiscal, necesitas presentar una denuncia o buscas defensa en una investigación penal, revisamos los cargos, preparamos diligencias y asumimos el patrocinio según el caso.",
     focus:["Defensa penal integral", "Delitos vinculados a la función pública", "Penal empresarial y patrimonial", "Estrategia probatoria y diligencias"],
     details:[
       {title:"Defensa desde la etapa inicial", text:"Evaluación del expediente, teoría del caso, preparación para declaraciones y diligencias, escritos, recursos y defensa en audiencia."},
@@ -25,7 +25,7 @@ window.PRACTICES = [
   },
   {
     id:"civil", number:"02", title:"Derecho Civil y Patrimonial", group:"Controversias y defensa", image:"assets/img/servicio-civil.webp",
-    excerpt:"Contratos, obligaciones, responsabilidad civil, patrimonio y solución de controversias para personas y empresas.",
+    excerpt:"Te ayudamos a abordar un cobro de deuda, un desalojo, un incumplimiento de contrato o un reclamo de indemnización, desde la negociación hasta el proceso judicial.",
     focus:["Contratos y obligaciones", "Responsabilidad civil", "Patrimonio y propiedad", "Negociación y controversias"],
     details:[
       {title:"Contratos y obligaciones", text:"Redacción, revisión, negociación e interpretación de contratos, acuerdos, cartas notariales y compromisos privados."},
@@ -58,7 +58,7 @@ window.PRACTICES = [
   },
   {
     id:"administrativo", number:"05", title:"Derecho Administrativo y Regulatorio", group:"Derecho público y regulación", image:"assets/img/servicio-administrativo.webp",
-    excerpt:"Procedimientos administrativos, fiscalización, sanciones, regulación y defensa frente a entidades públicas.",
+    excerpt:"Revisamos multas, inspecciones y procedimientos sancionadores. Preparamos descargos y recursos ante la entidad que lleva el expediente.",
     focus:["Procedimiento administrativo", "PAS y fiscalización", "Recursos administrativos", "Regulación y actuación estatal"],
     details:[
       {title:"Procedimiento administrativo", text:"Solicitudes, descargos, recursos, expedientes y actuaciones ante entidades públicas."},
@@ -69,7 +69,7 @@ window.PRACTICES = [
   },
   {
     id:"laboral", number:"06", title:"Derecho Laboral y Empleo Público", group:"Personas y organizaciones", image:"assets/img/servicio-laboral.webp",
-    excerpt:"Prevención y solución de contingencias laborales en el ámbito privado y asesoría en relaciones de empleo vinculadas al sector público.",
+    excerpt:"Asesoramos en contratos, despidos, sanciones, beneficios laborales y controversias en el empleo público.",
     focus:["Contratación y políticas", "Desvinculación y sanciones", "Controversias laborales", "Empleo público"],
     details:[
       {title:"Prevención laboral", text:"Revisión de contratos, políticas, reglamentos, obligaciones y contingencias en relaciones de trabajo."},
@@ -146,7 +146,7 @@ window.PRACTICES = [
   },
   {
     id:"tributario", number:"13", title:"Derecho Tributario", group:"Empresa y patrimonio", image:"assets/img/area-corporativo.webp",
-    excerpt:"Asesoría y defensa en procedimientos tributarios frente a SUNAT y administraciones tributarias municipales.",
+    excerpt:"Revisamos fiscalizaciones, multas, órdenes de pago y opciones de fraccionamiento ante SUNAT o la administración tributaria municipal.",
     focus:["Fiscalización tributaria", "Reclamación y apelación", "Cobranza coactiva", "Aplazamiento y fraccionamiento"],
     details:[
       {title:"Fiscalización y requerimientos", text:"Revisión de notificaciones, requerimientos y documentación que sustenta la posición del contribuyente."},
@@ -180,20 +180,84 @@ window.STAFF = [
 ];
 
 window.INSIGHTS = [
-  {"id": "derechos-ante-citacion-fiscal","category": "Derecho penal","title": "Citación fiscal en Perú: qué revisar y qué derechos tienes","excerpt": "Identifica en qué calidad te citan y conoce los derechos del imputado ante una declaración.","url": "derechos-ante-citacion-fiscal.html","author": "Equipo ALTUM"},
-  {"id": "acceso-expediente-administrativo","category": "Derecho administrativo","title": "Cómo revisar un expediente administrativo en Perú","excerpt": "Qué puedes pedir a la entidad y qué información conviene cotejar cuando recibes una notificación.","url": "acceso-expediente-administrativo.html","author": "Equipo ALTUM"},
-  {"id": "fraccionamiento-deuda-sunat","category": "Derecho tributario","title": "Fraccionamiento de deuda SUNAT: qué verificar antes de pedirlo","excerpt": "Distingue aplazamiento de fraccionamiento y reúne la información que permite evaluar tu deuda.","url": "fraccionamiento-deuda-sunat.html","author": "Equipo ALTUM"},
-  {id:"motivacion-procedimiento", category:"Derecho público", title:"Debida motivación y estrategia de defensa en procedimientos administrativos", excerpt:"La calidad de una defensa administrativa depende tanto del argumento jurídico como de la forma en que se ordenan hechos, prueba y trazabilidad documental.", body:"Una estrategia administrativa sólida parte de reconstruir el expediente, identificar la competencia de la autoridad, separar hechos de valoraciones y vincular cada argumento con evidencia verificable. El objetivo no es presentar más documentos, sino construir una secuencia comprensible que permita evaluar legalidad, motivación, proporcionalidad y debido procedimiento.", author:"Equipo ALTUM"},
-  {id:"riesgos-ejecucion-contractual", category:"Contratación pública", title:"Cómo ordenar riesgos durante la ejecución contractual", excerpt:"Penalidades, conformidades, ampliaciones y comunicaciones requieren una lectura conjunta del contrato, el expediente y la evidencia de ejecución.", body:"Las controversias contractuales suelen agravarse cuando las decisiones no quedan correctamente sustentadas. Una revisión preventiva debe identificar obligaciones, hitos, responsables, comunicaciones, plazos y medios de prueba antes de que una incidencia se convierta en conflicto.", author:"Equipo ALTUM"},
-  {id:"evidencia-digital", category:"Tecnología y derecho", title:"Evidencia digital: preservar antes de argumentar", excerpt:"Capturas, mensajes, archivos y registros digitales requieren orden y contexto para conservar su utilidad dentro de una estrategia jurídica.", body:"El valor de la evidencia digital aumenta cuando puede explicarse su origen, contexto, integridad y secuencia. Preservar archivos originales, registrar fechas y mantener una copia organizada son medidas básicas antes de elaborar conclusiones jurídicas.", author:"Equipo ALTUM"},
-  {id:"integridad-prevencion", category:"Compliance", title:"Integridad y prevención: documentar decisiones antes de una contingencia", excerpt:"Los controles más útiles son los que dejan evidencia clara de quién decidió, con qué información y bajo qué reglas.", body:"Un sistema de prevención debe ser proporcional a los riesgos reales de la organización. Matrices simples, responsabilidades definidas, procesos de revisión y documentos trazables suelen ser más eficaces que políticas extensas que no se aplican en la operación diaria.", author:"Equipo ALTUM"}
+  {
+    "id": "derechos-ante-citacion-fiscal",
+    "title": "Citación fiscal en Perú: qué revisar y qué derechos tienes",
+    "category": "Derecho penal",
+    "excerpt": "Cómo saber en qué calidad te convocan, preparar la diligencia y actuar si falta el enlace o algún dato.",
+    "url": "derechos-ante-citacion-fiscal.html"
+  },
+  {
+    "id": "acceso-expediente-administrativo",
+    "title": "Cómo revisar un expediente administrativo en Perú",
+    "category": "Derecho administrativo",
+    "excerpt": "Qué documentos pedir, cómo ubicar el sustento de la decisión y qué revisar si ya corre un plazo.",
+    "url": "acceso-expediente-administrativo.html"
+  },
+  {
+    "id": "fraccionamiento-deuda-sunat",
+    "title": "Fraccionamiento de deuda SUNAT: qué verificar antes de pedirlo",
+    "category": "Derecho tributario",
+    "excerpt": "Cómo distinguir el aplazamiento del pago en cuotas y revisar qué deuda puedes incluir y cuánto puedes pagar.",
+    "url": "fraccionamiento-deuda-sunat.html"
+  },
+  {
+    "id": "motivacion-procedimiento",
+    "title": "Cómo revisar si una resolución administrativa está bien motivada",
+    "category": "Derecho administrativo",
+    "excerpt": "Contrasta hechos, pruebas y normas para identificar qué punto de una decisión administrativa merece revisión.",
+    "url": "motivacion-procedimiento.html"
+  },
+  {
+    "id": "riesgos-ejecucion-contractual",
+    "title": "Contratos con el Estado: qué hacer ante un retraso o una observación",
+    "category": "Contratación pública",
+    "excerpt": "Ordena el contrato, las comunicaciones y las pruebas antes de responder sobre plazos, conformidades y penalidades.",
+    "url": "riesgos-ejecucion-contractual.html"
+  },
+  {
+    "id": "evidencia-digital",
+    "title": "Cómo conservar correos, mensajes y archivos como evidencia",
+    "category": "Tecnología y derecho",
+    "excerpt": "Guarda los originales y registra su contexto para que después se pueda verificar qué ocurrió.",
+    "url": "evidencia-digital.html"
+  },
+  {
+    "id": "integridad-prevencion",
+    "title": "Controles de integridad para empresas: cómo empezar y dejar evidencia",
+    "category": "Cumplimiento empresarial",
+    "excerpt": "Identifica decisiones sensibles, asigna responsables y deja constancia de los controles que realmente se aplican.",
+    "url": "integridad-prevencion.html"
+  },
+  {
+    "id": "cobro-deuda-conciliacion",
+    "title": "Cómo preparar el cobro de una deuda y evaluar una conciliación",
+    "category": "Derecho civil",
+    "excerpt": "Ordena el contrato, los comprobantes y el saldo para decidir si puedes negociar, conciliar o acudir al juzgado.",
+    "url": "cobro-deuda-conciliacion.html"
+  }
 ];
 window.POSTS = window.INSIGHTS;
 
 window.LEGAL_UPDATES = [
-  {id:"jurisprudencia", category:"Jurisprudencia", title:"Biblioteca de criterios y decisiones relevantes", excerpt:"Espacio destinado a sistematizar jurisprudencia útil para las áreas de práctica del estudio."},
-  {id:"alertas", category:"Alertas legales", title:"Seguimiento de cambios normativos", excerpt:"Selección de normas y cambios regulatorios con impacto práctico para clientes y organizaciones."},
-  {id:"documentos", category:"Informativos", title:"Guías y notas prácticas", excerpt:"Material breve para ordenar decisiones, procedimientos y documentación legal."}
+  {
+    "id": "jurisprudencia",
+    "category": "Procedimiento administrativo",
+    "title": "Nuevo texto ordenado de la Ley 27444",
+    "excerpt": "El D.S. 006-2026-JUS aprobó el nuevo Texto Único Ordenado. Al preparar un escrito, consulta esta versión para citar la norma y verificar la numeración. Para pedir acceso al expediente, revisa el artículo 160 y el canal de la entidad."
+  },
+  {
+    "id": "alertas",
+    "category": "Contratación pública",
+    "title": "Cambios al reglamento de contrataciones públicas",
+    "excerpt": "El D.S. 001-2026-EF modifica el reglamento de la Ley 32069. Si tienes una observación o penalidad en un contrato con el Estado, verifica qué régimen y versión se aplican a tu procedimiento antes de responder."
+  },
+  {
+    "id": "documentos",
+    "category": "Prevención empresarial",
+    "title": "Cambios al reglamento del modelo de prevención de delitos",
+    "excerpt": "El D.S. 002-2025-JUS modifica el reglamento de la Ley 30424. Si tu organización ya tiene un modelo, contrasta sus políticas y responsables con el marco actualizado y revisa cómo dejas constancia de cada control."
+  }
 ];
 window.NEWS = window.LEGAL_UPDATES;
 

@@ -94,7 +94,7 @@
     return `<article class="practice-card ${compact?'compact':''}" data-reveal>
       <a href="area/?id=${encodeURIComponent(p.id)}" aria-label="Ver ${escapeHtml(p.title)}">
         <div class="practice-media"><img src="${escapeHtml(p.image)}" alt="" loading="lazy" decoding="async"><span class="practice-number">${escapeHtml(p.number)}</span></div>
-        <div class="practice-copy"><small>${escapeHtml(p.group)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Ver experiencia ${arrow}</span></div>
+        <div class="practice-copy"><small>${escapeHtml(p.group)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Ver servicio ${arrow}</span></div>
       </a></article>`;
   }
 
@@ -112,15 +112,18 @@
     const box=$('[data-practice-index]'); if(!box) return;
     const practices=window.PRACTICES||[];
     const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    box.innerHTML=practices.map(p=>`<a class="practice-index-row" href="area/?id=${encodeURIComponent(p.id)}" data-group="${escapeHtml(p.group)}" data-search="${escapeHtml((p.title+' '+p.group+' '+p.focus.join(' ')).toLowerCase())}">
-      <span>${escapeHtml(p.number)}</span><strong>${escapeHtml(p.title)}</strong><small>${escapeHtml(p.group)}</small>${arrow}</a>`).join('');
+    box.innerHTML=practices.map(p=>{
+      const terms=[p.title,p.group,p.excerpt,...p.focus,...p.details.flatMap(detail=>[detail.title,detail.text])];
+      return `<a class="practice-index-row" href="area/?id=${encodeURIComponent(p.id)}" data-group="${escapeHtml(p.group)}" data-search="${escapeHtml(normalize(terms.join(' ')))}">
+        <div><strong>${escapeHtml(p.title)}</strong><p>${escapeHtml(p.excerpt)}</p></div>${arrow}</a>`;
+    }).join('');
     const search=$('#practiceSearch');
     const filters=$$('[data-practice-filter]');
     const rows=$$('.practice-index-row',box);
     const empty=$('[data-practice-empty]');
     let active=filters.find(btn=>btn.dataset.practiceFilter===param('grupo'))?.dataset.practiceFilter || 'all';
     const apply=()=>{
-      const q=normalize(search?.value.trim() || '');
+      const words=normalize(search?.value.trim() || '').split(/\s+/).filter(Boolean);
       filters.forEach(btn=>{
         const selected=btn.dataset.practiceFilter===active;
         btn.classList.toggle('active',selected);
@@ -128,7 +131,7 @@
       });
       rows.forEach(row=>{
         const matchesGroup=active==='all'||row.dataset.group===active;
-        row.hidden=!(matchesGroup&&normalize(row.dataset.search).includes(q));
+        row.hidden=!(matchesGroup&&words.every(word=>row.dataset.search.includes(word)));
       });
       if(empty) empty.hidden=rows.some(row=>!row.hidden);
     };
@@ -164,12 +167,9 @@
     });
   }
 
-  function insightCard(p){return `<article class="insight-card" data-reveal><a href="${escapeHtml(p.url||'publicacion/?id='+encodeURIComponent(p.id))}"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Leer publicación ${arrow}</span></a></article>`}
+  function insightCard(p){return `<article class="insight-card" data-reveal><a href="${escapeHtml(p.url||'publicacion/?id='+encodeURIComponent(p.id))}"><small>${escapeHtml(p.category)}</small><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.excerpt)}</p><span class="text-link">Leer guía ${arrow}</span></a></article>`}
   function renderInsights(){
     $$('[data-render="insights"]').forEach(box=>{let data=[...(window.INSIGHTS||[])];const limit=Number(box.dataset.limit||0);if(limit)data=data.slice(0,limit);box.innerHTML=data.map(insightCard).join('')});
-  }
-  function renderUpdates(){
-    $$('[data-render="updates"]').forEach(box=>{box.innerHTML=(window.LEGAL_UPDATES||[]).map(n=>`<article class="update-row" data-reveal><small>${escapeHtml(n.category)}</small><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.excerpt)}</p></article>`).join('')});
   }
   function renderEvents(){
     $$('[data-render="events"]').forEach(box=>{box.innerHTML=(window.EVENTS||[]).map(e=>`<article class="event-card" data-reveal><div class="event-image"><img src="${escapeHtml(e.image)}" alt="" loading="lazy" decoding="async"></div><div><small>${escapeHtml(e.status)} · ${escapeHtml(e.date)}</small><h3>${escapeHtml(e.title)}</h3><p>${escapeHtml(e.excerpt)}</p><a class="text-link" href="evento/?id=${encodeURIComponent(e.id)}">Ver actividad ${arrow}</a></div></article>`).join('')});
@@ -184,15 +184,14 @@
     $('[data-detail-focus]',root).innerHTML=p.focus.map(x=>`<li>${escapeHtml(x)}</li>`).join('');
     $('[data-detail-services]',root).innerHTML=p.details.map((x,i)=>`<article class="service-detail" data-reveal><span>0${i+1}</span><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.text)}</p></article>`).join('');
     const consult=$('[data-practice-contact]');
-    if(consult)consult.href='contacto.html?practica='+encodeURIComponent(p.id);
+    if(consult)consult.href='contacto.html?solicitud=virtual&practica='+encodeURIComponent(p.id);
   }
 
   function detailInsight(){
     const root=$('[data-insight-detail]');if(!root)return;
-    const notes=(window.INSIGHTS||[]).filter(item=>item.body);
-    const p=notes.find(x=>x.id===param('id')) || notes[0];if(!p)return;
-    document.title=`${p.title} | ALTUM Abogados & Asociados`;
-    $$('[data-insight-category]',root).forEach(el=>el.textContent=p.category); $('[data-insight-title]',root).textContent=p.title; $('[data-insight-excerpt]',root).textContent=p.excerpt; $('[data-insight-body]',root).textContent=p.body; $('[data-insight-author]',root).textContent=p.author;
+    const note=(window.INSIGHTS||[]).find(item=>item.id===param('id'));
+    const target=new URL(note?.url || 'publicaciones/', location.href);
+    window.top.location.replace(target.href);
   }
   function detailUpdate(){
     const root=$('[data-update-detail]');if(!root)return;
@@ -250,7 +249,7 @@
         logo:{'@type':'ImageObject',url:`${base}assets/img/logo-principal.png`},
         image:`${base}assets/img/portada-despacho.webp`,
         description:'Estudio jurídico en Lima especializado en defensa, derecho público, empresa, patrimonio, contratación pública y cumplimiento.',
-        areaServed:{'@type':'Country',name:'Perú'},
+        areaServed:{'@type':'City',name:'Lima'},
         parentOrganization:{'@type':'Organization',name:'ALTUM LUMEN S.A.C.',url:'https://altumlumen-design.github.io/Altum-Lumen-S.A.C./'}
       },
       {
@@ -278,5 +277,5 @@
     document.head.appendChild(script);
   }
 
-  brandMeta(); structuredData(); hydrateConfig(); cleanLinks(); nav(); activeNav(); renderPractices(); renderPracticeIndex(); cleanLinks(); renderSectors(); renderTeam(); renderInsights(); renderUpdates(); renderEvents(); detailPractice(); detailInsight(); detailUpdate(); detailEvent(); cleanLinks(); contactForm(); reveal();
+  brandMeta(); structuredData(); hydrateConfig(); cleanLinks(); nav(); activeNav(); renderPractices(); renderPracticeIndex(); cleanLinks(); renderSectors(); renderTeam(); renderInsights(); renderEvents(); detailPractice(); detailInsight(); detailUpdate(); detailEvent(); cleanLinks(); contactForm(); reveal();
 })();
