@@ -1446,3 +1446,19 @@ a,button{-webkit-tap-highlight-color:rgba(201,154,67,.14)}
   .section,.page-hero{padding:24px 0;background:#fff !important;color:#111 !important}
   [data-reveal]{opacity:1 !important;transform:none !important}
 }
+
+/* Acceso privado, visible junto a la navegación en todos los tamaños. */
+.site-header .header-login{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding-inline:12px;border-color:var(--gold);border-radius:6px;
+  background:var(--gold);color:var(--night);font-size:.79rem;
+  font-weight:800;letter-spacing:.01em;text-transform:none
+}
+.site-header .header-login svg{flex:none}
+.site-header .header-login:hover{background:var(--gold-2);border-color:var(--gold-2)}
+.site-header .header-login:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+@media(max-width:1080px){.site-header .header-home{display:none}}
+@media(max-width:420px){
+  .site-header .header-actions{gap:6px}
+  .site-header .header-login{padding-inline:8px;gap:5px;font-size:.75rem}
+}
