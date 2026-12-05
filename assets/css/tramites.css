@@ -1,0 +1,24 @@
+:root{background:#f6f3ed;color:#111922;--line:#d5cdbf;--blue:#132231;--accent:#8f6727;--tint:#f5f0e6}
+body[data-portal="estudio-juridico"]{--accent:#8f6727;--tint:#f5f0e6}
+.site-header,.site-footer{background:#08131f;color:#f6f3ed;border-color:#8f6727}
+.site-header a,.site-footer a{color:#f0d292}
+.header-inner{min-height:76px}.brand img{width:148px;max-height:60px}
+.return{border-radius:0;border-color:#8f6727}
+.return:hover{background:#202d3b;border-color:#e1bb6a}
+.heading,.guide,form,.panel{border-radius:4px;box-shadow:none}
+.heading{background:#fffdf9}.heading h1{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+.intro,.guide,.guide h2,.form-heading p,.permissions>p,.support{color:#414b54}
+a,.guide-link{color:#654516}.form-heading{border-bottom:1px solid #a98751}
+.service-nav{display:flex;gap:.6rem 1.25rem;flex-wrap:wrap;margin:1rem 0 0;padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+.service-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.94rem;font-weight:650}
+.service-nav a[aria-current=page]{border-bottom:2px solid var(--accent);color:#132231}
+input:not([type=checkbox]),select,textarea{border-color:#a79c8c;border-radius:4px}
+button,.button{border-radius:4px}button.secondary,.signing-step .form-preview-actions .button{color:#654516;border-color:#bbaa8a}
+.form-submit .signing-step{background:#fcfaf4;border-color:#d4c5a8}
+.signing-step .check-option{display:flex;gap:.65rem;align-items:flex-start;margin-top:.7rem}
+.signing-step .attention-file-link{display:inline-block}
+.footer-inner nav{display:flex;gap:.45rem 1.1rem;flex-wrap:wrap}
+:focus-visible{outline:2px solid #8f6727;outline-offset:3px}
+body[data-vista=integrada] .service-nav{display:none}
+body[data-vista=integrada] .shell{width:100%}
+@media(max-width:580px){.service-nav{gap:0 .85rem}.service-nav a{font-size:.82rem}.header-inner{min-height:65px}.brand img{width:118px}.return{font-size:.83rem}}
